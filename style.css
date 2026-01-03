@@ -1,0 +1,131 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #fafafa;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+/* Card */
+.card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 44px 32px;
+  text-align: center;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 6px;
+}
+
+/* ❤️ Red heart */
+.heart {
+  color: #e63946;
+  margin-left: 6px;
+  font-size: 1.1em;
+}
+
+.subtitle {
+  margin: 18px 0 26px;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Media */
+#media {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  max-height: 52vh;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#caption {
+  font-size: 0.95rem;
+  color: #444;
+  margin-bottom: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.loaded {
+  opacity: 1 !important;
+}
+
+/* Button */
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 24px;
+  background: #222;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Petals */
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.petal {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: fall linear infinite;
+}
+
+.petal.daisy {
+  background: white;
+  box-shadow: 0 0 0 2px rgba(255, 220, 120, 0.6);
+}
+
+.petal.rose {
+  background: rgba(255, 182, 193, 0.8);
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(180deg); }
+}
+
+/* Mobile safe boost */
+@media (max-width: 600px) {
+  .card {
+    max-width: 96vw;
+    padding: 48px 22px;
+  }
+}
+
